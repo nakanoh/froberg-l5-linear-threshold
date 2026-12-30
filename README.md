@@ -73,9 +73,12 @@ In characteristic two, if $B<m$ and $h_m$ is odd, every such matrix has
 zero determinant and rank strictly below $h_m$. [Alternating.lean](Alternating.lean)
 pairs inverse permutations. When $k=4$, $S=6$ and $B<2$, the possibilities
 for $(n,B,h_2)$ are $(4,1,7)$, $(5,1,11)$ and $(6,0,15)$. The predicted raw
-middle coefficient for a single quadratic is zero. The lower bound on the
-defect follows in all three cases. The squarefree case also has the exact
-minimum proved above.
+middle coefficient for a single quadratic is zero. [Minors.lean](Minors.lean) exhibits identity
+submatrices of sizes 6, 10 and 14 and transports them across permutations
+of the variables. Thus in every such box the **maximum middle rank** in
+characteristic two is exactly $h_4-1$. This proves the middle-degree
+minimum for a single quadratic. The all-degrees result above also applies
+to the squarefree case.
 
 [Box.lean](Box.lean) proves that $B<m$ is equivalent to the absence of a
 surviving monomial square of degree $2m$. Under $2m\le S$ it constructs
@@ -94,7 +97,7 @@ to the general conjecture.
 
 The upstream [problem statement](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/FrobergConjecture.lean)
 is background only. The reference and solution modules both import the
-checked mathematical development. They expose the same 36 statements
+checked mathematical development. They expose the same 37 statements
 using tactic and term wrappers. Comparator checks their agreement. The
 proofs are shared and every local module is replayed separately by
 leanchecker. Audit prints the transitive dependencies of each target.

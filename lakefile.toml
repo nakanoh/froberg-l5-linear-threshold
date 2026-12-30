@@ -44,6 +44,9 @@ name = "Incidence"
 name = "Layers"
 
 [[lean_lib]]
+name = "Minors"
+
+[[lean_lib]]
 name = "Nilpotent"
 
 [[lean_lib]]

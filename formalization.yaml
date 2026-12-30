@@ -166,6 +166,9 @@ status:
     - declaration: Froberg.Verified.column_count
       file: Solution.lean
       comparator_config: comparator.json
+    - declaration: Froberg.Verified.exact_four_middle
+      file: Solution.lean
+      comparator_config: comparator.json
 formalization:
   toolchain: leanprover/lean4:v4.36.0
   mathlib: v4.36.0
@@ -209,3 +212,4 @@ formalization:
     - Froberg.Verified.linear_window
     - Froberg.Verified.elementary_window
     - Froberg.Verified.column_count
+    - Froberg.Verified.exact_four_middle

@@ -37,7 +37,8 @@
     "Froberg.Verified.square_two",
     "Froberg.Verified.linear_window",
     "Froberg.Verified.elementary_window",
-    "Froberg.Verified.column_count"
+    "Froberg.Verified.column_count",
+    "Froberg.Verified.exact_four_middle"
   ],
   "permitted_axioms": [
     "propext",

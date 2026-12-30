@@ -37,3 +37,4 @@ import Solution
 #print axioms Froberg.Verified.linear_window
 #print axioms Froberg.Verified.elementary_window
 #print axioms Froberg.Verified.column_count
+#print axioms Froberg.Verified.exact_four_middle

@@ -1,7 +1,7 @@
 module
 public import Gap
 public import Window
-public import Obstruction
+public import Minors
 
 /-! Solution terms. All proofs are checked over the shared development. -/
 @[expose] public section
@@ -193,7 +193,6 @@ theorem projection_growth (n e m : ℕ) (he : 0 < e) (hem : e < m) (hn : 8*m ≤
 end
 
 section
-variable {a b c d : Fraction}
 
 theorem linear_improvement (k : Nat) (hk : 6 ≤ k) : 6*k < old k :=
   Froberg.Threshold.linear_improvement k hk
@@ -268,5 +267,11 @@ theorem column_count {ι : Type*} [Fintype ι] (H t v : ℚ) (h R : ι → ℚ)
   Froberg.column_count H t v h R hp tn th vn cols inc slope
 
 end
+
+theorem exact_four_middle {n : ℕ} (K : Type*) [Field K] [CharP K 2]
+    (a : Fin n → ℕ) (ha : ∀ i, 1 ≤ a i) (hs : boxDegree a = 6) (hb : halfCapacity a < 2) :
+    (∃ f : (Fin n → ℕ) → K, (middle a 2 f).rank + 1 = boxCoeff a 4) ∧
+    ∀ f : (Fin n → ℕ) → K, (middle a 2 f).rank < boxCoeff a 4 :=
+  Minors.exact_four_middle K a ha hs hb
 
 end Froberg.Verified
