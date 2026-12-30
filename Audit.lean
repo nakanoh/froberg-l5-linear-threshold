@@ -1,0 +1,39 @@
+module
+import Solution
+
+#print axioms Froberg.Verified.exact_gap
+#print axioms Froberg.Verified.unavoidable
+#print axioms Froberg.Verified.action_pow_zero
+#print axioms Froberg.Verified.action_kernel
+#print axioms Froberg.Verified.early_rank
+#print axioms Froberg.Verified.central_rank
+#print axioms Froberg.Verified.block_duality
+#print axioms Froberg.Verified.incidence_constant
+#print axioms Froberg.Verified.digit_choose
+#print axioms Froberg.Verified.prediction_eval
+#print axioms Froberg.Verified.basis_count
+#print axioms Froberg.Verified.boxCoeff_duality
+#print axioms Froberg.Verified.boxCoeff_growth
+#print axioms Froberg.Verified.boxCoeff_relative
+#print axioms Froberg.Verified.boxCoeff_window
+#print axioms Froberg.Verified.boxCoeff_squarefree
+#print axioms Froberg.Verified.no_surviving_square_iff
+#print axioms Froberg.Verified.deformation_witness
+#print axioms Froberg.Verified.boundary_center_nonpositive
+#print axioms Froberg.Verified.boundary_four
+#print axioms Froberg.Verified.middle_obstruction
+#print axioms Froberg.Verified.four_obstruction
+#print axioms Froberg.Verified.padded_lower
+#print axioms Froberg.Verified.linear_growth
+#print axioms Froberg.Verified.projection_growth
+#print axioms Froberg.Verified.linear_improvement
+#print axioms Froberg.Verified.certificate_correct
+#print axioms Froberg.Verified.exact_thresholds
+#print axioms Froberg.Verified.elementary_mono
+#print axioms Froberg.Verified.domain_comparison
+#print axioms Froberg.Verified.density_split
+#print axioms Froberg.Verified.square_slope
+#print axioms Froberg.Verified.square_two
+#print axioms Froberg.Verified.linear_window
+#print axioms Froberg.Verified.elementary_window
+#print axioms Froberg.Verified.column_count

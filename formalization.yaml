@@ -1,0 +1,211 @@
+version: "v0.4"
+project:
+  name: froberg-l5-linear-threshold
+  description: >
+    Exact prime-power gap for multiplication in the squarefree basis,
+    finite threshold inequalities, middle-block obstructions and exponent routing.
+  authors: ["Hirofumi Nakano"]
+  responsible_maintainers: ["Hirofumi Nakano"]
+  repository: https://github.com/nakanoh/froberg-l5-linear-threshold
+  license: Apache-2.0
+repository:
+  url: https://github.com/nakanoh/froberg-l5-linear-threshold
+  branch: main
+  role: substantive-development
+classification:
+  arxiv: [math.AC, math.CO]
+  msc2020: ["13D40", "05B20"]
+sources:
+  - title: Fröberg's conjecture
+    type: formalization
+    relationship: background
+    repository: https://github.com/google-deepmind/formal-conjectures
+    path: FormalConjectures/Wikipedia/FrobergConjecture.lean
+    commit: d3dbc6f0a6e87ee69238d653b045db30ca5a6c63
+    blob: 54df7efb56ee1e1e4c2e50f6353c4d7574bab9e8
+    sha256: 88e2594936b4e24d3e3613ed127d320df82b082e6b3be63148bbbf6722175365
+    declaration: FrobergConjecture.froberg_conjecture.variants.infinite_field
+    location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/FrobergConjecture.lean
+    license: Apache-2.0
+  - title: High-degree forms in fixed pure-power quotients and the middle obstruction
+    type: manuscript
+    relationship: formalizes
+    archive: FC-scout-l5-froberg-exact-20261230.zip
+    sha256: 73df32756770f9c35747dc2571450741dbb69f66789c3e2906d003cb71ed2cc3
+    path: proof.md
+    proof_sha256: 467699c20f028cf013af225f767397c39f57a32c56491f2c61caaad077716a34
+    note: Section 9.1 in coefficient spaces and selected results from Sections 2 through 8.
+automation:
+  methods:
+    - method: agent
+      framework: Codex
+      models: ["GPT-6"]
+      tool_setup: Lean 4.36.0, Mathlib, leanchecker and Lake comparator
+      prompting_notes: Formalize the supplied results with explicit constants and identify the exact boundary of the proofs.
+  spend_usd: not tracked
+  notes: AI-assisted development and verification under the author's instructions.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Automated verification and comparison with the manuscript. No independent expert review.
+fidelity:
+  divergences: >
+    Uses finite monomial bases and linear quotients. No identification with
+    MvPolynomial ideals, no general generic rank theorem, no full Theorem A or B.
+status:
+  scope: SELF-CONTAINED / EXPLICIT for the exact squarefree gap and the stated partial results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: Froberg.Verified.exact_gap
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.unavoidable
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.action_pow_zero
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.action_kernel
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.early_rank
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.central_rank
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.block_duality
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.incidence_constant
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.digit_choose
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.prediction_eval
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.basis_count
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.boxCoeff_duality
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.boxCoeff_growth
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.boxCoeff_relative
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.boxCoeff_window
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.boxCoeff_squarefree
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.no_surviving_square_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.deformation_witness
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.boundary_center_nonpositive
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.boundary_four
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.middle_obstruction
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.four_obstruction
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.padded_lower
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.linear_growth
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.projection_growth
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.linear_improvement
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.certificate_correct
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.exact_thresholds
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.elementary_mono
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.domain_comparison
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.density_split
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.square_slope
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.square_two
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.linear_window
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.elementary_window
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Froberg.Verified.column_count
+      file: Solution.lean
+      comparator_config: comparator.json
+formalization:
+  toolchain: leanprover/lean4:v4.36.0
+  mathlib: v4.36.0
+  language: Lean 4
+  explicit_constants: true
+  proves_upstream_conjecture: false
+  comparator_targets:
+    - Froberg.Verified.exact_gap
+    - Froberg.Verified.unavoidable
+    - Froberg.Verified.action_pow_zero
+    - Froberg.Verified.action_kernel
+    - Froberg.Verified.early_rank
+    - Froberg.Verified.central_rank
+    - Froberg.Verified.block_duality
+    - Froberg.Verified.incidence_constant
+    - Froberg.Verified.digit_choose
+    - Froberg.Verified.prediction_eval
+    - Froberg.Verified.basis_count
+    - Froberg.Verified.boxCoeff_duality
+    - Froberg.Verified.boxCoeff_growth
+    - Froberg.Verified.boxCoeff_relative
+    - Froberg.Verified.boxCoeff_window
+    - Froberg.Verified.boxCoeff_squarefree
+    - Froberg.Verified.no_surviving_square_iff
+    - Froberg.Verified.deformation_witness
+    - Froberg.Verified.boundary_center_nonpositive
+    - Froberg.Verified.boundary_four
+    - Froberg.Verified.middle_obstruction
+    - Froberg.Verified.four_obstruction
+    - Froberg.Verified.padded_lower
+    - Froberg.Verified.linear_growth
+    - Froberg.Verified.projection_growth
+    - Froberg.Verified.linear_improvement
+    - Froberg.Verified.certificate_correct
+    - Froberg.Verified.exact_thresholds
+    - Froberg.Verified.elementary_mono
+    - Froberg.Verified.domain_comparison
+    - Froberg.Verified.density_split
+    - Froberg.Verified.square_slope
+    - Froberg.Verified.square_two
+    - Froberg.Verified.linear_window
+    - Froberg.Verified.elementary_window
+    - Froberg.Verified.column_count
